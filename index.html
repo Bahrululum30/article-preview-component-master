@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Article preview component</title>
+
+  <!-- Styles -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container">
+    <article class="card" aria-labelledby="article-title">
+      <img class="card-image" src="./images/drawers.jpg" alt="A modern set of wooden drawers with decor" />
+      <div class="card-content">
+        <h1 id="article-title" class="card-title">Shift the overall look and feel by adding these wonderful touches to furniture in your home</h1>
+        <p class="card-excerpt">Ever been in a room and felt like something was missing? Perhaps it felt slightly bare and uninviting. I’ve got some simple tips to help you make any room feel complete.</p>
+        <footer class="card-footer">
+          <div class="author">
+            <img class="avatar" src="./images/avatar-michelle.jpg" alt="Michelle Appleton" />
+            <div class="author-meta">
+              <div class="author-name"> BAHRUL ULUM </div>
+              <div class="publish-date">12 JANUARY2026</div>
+            </div>
+          </div>
+          <div class="share-area">
+            <button class="share-button" aria-expanded="false" aria-controls="share-menu" aria-label="Share article">
+              <img src="./images/icon-share.svg" alt="Share" />
+            </button>
+            <div class="share-menu visually-hidden" id="share-menu" role="dialog" aria-label="Share options">
+              <a href="#" class="share-link" aria-label="Share on Facebook">
+                <img src="./images/icon-facebook.svg" alt="Facebook icon" /> Facebook
+              </a>
+              <a href="#" class="share-link" aria-label="Share on Twitter">
+                <img src="./images/icon-twitter.svg" alt="Twitter icon" /> Twitter
+              </a>
+              <a href="#" class="share-link" aria-label="Share on Pinterest">
+                <img src="./images/icon-pinterest.svg" alt="Pinterest icon" /> Pinterest
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </article>
+
+    <div class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noopener">Frontend Mentor</a>. 
+      Coded by <a href="#"> BAHRUL ULUM </a>.
+    </div>
+  </main>
+
+  <script>
+  // Simple toggle for share menu (no external JS required)
+  (function(){
+    const btn = document.querySelector('.share-button');
+    const menu = document.getElementById('share-menu');
+    if (!btn || !menu) return;
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      menu.classList.toggle('visually-hidden');
+    });
+  })();
+  </script>
+</body>
+</html>
